@@ -168,14 +168,13 @@
         <img src="images/photos/p126.jpg?v=2" width="1050" height="1400" loading="lazy" alt="Photograph by Sean Lee." />
         <img src="images/photos/p127.jpg?v=2" width="1050" height="1400" loading="lazy" alt="Photograph by Sean Lee." />
       </div>
-      <button class="see-more" id="see-more" type="button" hidden>See more</button>
       <script>
         (function () {
-          var g = document.querySelector('.gallery'), b = document.getElementById('see-more');
+          var g = document.querySelector('.gallery');
           var imgs = Array.prototype.slice.call(g.querySelectorAll('img'));
           var mq = window.matchMedia('(max-width: 720px)');
-          var shown = 12, placed = 0, cols = [], heights = [], n = 0;
-          // Fixed columns: a new photo goes to the shortest column, so photos already on screen never move.
+          var shown = imgs.length, placed = 0, cols = [], heights = [], n = 0;
+          // All photos show at once; each goes to the shortest column to keep the columns even.
           function place() {
             var end = Math.min(shown, imgs.length);
             for (; placed < end; placed++) {
@@ -184,7 +183,6 @@
               cols[k].appendChild(img);
               heights[k] += img.getAttribute('height') / img.getAttribute('width') + 0.08;
             }
-            b.hidden = shown >= imgs.length;
           }
           function build() {
             n = mq.matches ? 2 : 3;
@@ -196,7 +194,6 @@
             }
             place();
           }
-          b.addEventListener('click', function () { shown += 24; place(); b.blur(); });
           function check() { if ((mq.matches ? 2 : 3) !== n) build(); }
           if (mq.addEventListener) mq.addEventListener('change', check); else mq.addListener(check);
           window.addEventListener('resize', check);
